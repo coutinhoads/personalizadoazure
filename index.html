@@ -11,11 +11,38 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
 }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1457204787817260');
 fbq('trackSingle','1457204787817260','PageView');
-window.addEventListener('b24:form:send:success', function(event) {
-  if (String(event.detail?.object?.identification?.id) === '176') {
+(function () {
+  var leadFired = false;
+  function fireLead() {
+    if (leadFired) return;
+    leadFired = true;
     fbq('trackSingle','1457204787817260','Lead');
   }
-});
+  window.addEventListener('b24:form:send:success', function(event) {
+    var detail = event.detail || {};
+    var object = detail.object || {};
+    var identification = object.identification || {};
+    if (String(identification.id) === '176') {
+      fireLead();
+    }
+  });
+  function watchForm() {
+    var formBox = document.getElementById('azure-form') || document.body;
+    if (!formBox || !('MutationObserver' in window)) return;
+    var observer = new MutationObserver(function () {
+      if (formBox.textContent.indexOf('Obrigado! Em breve retornaremos o seu contato.') !== -1) {
+        observer.disconnect();
+        fireLead();
+      }
+    });
+    observer.observe(formBox, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', watchForm);
+  } else {
+    watchForm();
+  }
+})();
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
