@@ -35,7 +35,7 @@ Hospede a pasta inteira (GitHub Pages, Vercel, Netlify etc.). Os arquivos `_head
 
 ## Atenção antes de colocar no ar
 - **Valide um envio real de teste no Bitrix24**, porque o backend não acompanha os arquivos locais e o script requer internet/permissão no domínio publicado.
-- Não há pixel Meta, GTM nem webhook Make da Victoria. Esses dados pertencem ao outro cliente e foram removidos intencionalmente.
+- Pixel Meta 1457204787817260 instalado (PageView + Lead no envio concluído do formulário Bitrix 176). Não há GTM nem webhook Make da Victoria.
 - Eventos e integrações específicos da Azure devem ser configurados somente após confirmação das IDs corretas.
 - O link alternativo leva para a página de orçamento original da Azure.
 
